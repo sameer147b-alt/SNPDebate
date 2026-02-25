@@ -6,3 +6,5 @@ pydantic
 langchain-groq
 streamlit
 plotly
+python-dotenv
+groq
