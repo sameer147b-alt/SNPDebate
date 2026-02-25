@@ -1,0 +1,44 @@
+# 🧬 SNPDebate: Adversarial AI Swarm for Variant Interpretation
+
+SNPDebate is a multi-agent AI system designed to intelligently interpret genomic variants (Variants of Uncertain Significance). It constructs an adversarial debate between two AI scientists—a **Proponent** arguing for pathogenicity and a **Skeptic** arguing for a benign outcome. 
+
+Both agents ground their arguments in real-world clinical and population data pulled structurally from MyVariant.info, ClinVar, gnomAD, and CADD. Finally, a deterministic Bayesian **Judge** evaluates the claims according to a modified Tavtigian scoring framework.
+
+## 🌟 Key Features
+
+- **Adversarial Analysis**: Two advanced LLMs (Groq Llama-3.3-70b) debate the variant evidence, aggressively stress-testing assumptions.
+- **Strict Evidence Grounding**: The agents cannot hallucinate; their arguments must be explicitly mapped to JSON keys extracted from the clinical databases.
+- **Tavtigian Bayesian Judge**: A specialized judge node verifies the JSON keys and mathematically scores the debate to compute a final Probability of Pathogenicity.
+- **Live StateGraph Engine**: Built with LangGraph, SNPDebate streams its thought process recursively. 
+- **Biotech Command Center UX**: Features a completely local, premium dark-mode Streamlit dashboard with beautiful custom `plotly` radar charts mapping clinical dimensions.
+
+## 🚀 Quickstart
+
+1. Clone this repository
+2. Install the rigid requirements:
+```bash
+pip install -r requirements.txt
+```
+3. Set your Groq API key in a `.env` file at the root of the project:
+```bash
+GROQ_API_KEY="gsk_"
+```
+
+### Option A: Complete Web GUI (Streamlit)
+Launch the beautiful biotech interface:
+```bash
+streamlit run app.py
+```
+
+### Option B: Raw Terminal Execution
+Execute the pipeline quickly in your terminal for automated scripting:
+```bash
+python run.py --variant-id rs80357065
+```
+
+## 🏗️ Architecture Stack
+
+- **LangGraph**: Core state-machine execution flow.
+- **Streamlit & Plotly**: Real-time rendering and interactive charts.
+- **Groq & Llama-3**: Ultra-low latency generative logic via LangChain. 
+- **MyVariant.info & NCBI**: Asynchronous upstream variant extraction.
